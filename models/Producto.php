@@ -31,4 +31,12 @@ class Producto{
     $stmt = $this->db->prepare($sql);
     return $stmt->execute([$nombre, $descripcion, $precio, $stock, $id]);
 }
+
+public function eliminar($id)
+{
+    $sql = 'DELETE FROM Productos WHERE Id = ?';
+    $stmt = $this->db->prepare($sql);
+    return $stmt->execute([$id]);
+}
+
 }

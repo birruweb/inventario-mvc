@@ -20,7 +20,7 @@
             <th>Descripción</th>
             <th>Precio</th>
             <th>Stock</th>
-             <th>...</th>
+            <th>...</th>
         </tr>
         <?php foreach ($productos as $p): ?>
             <tr>
@@ -31,8 +31,14 @@
                 <td><?= $p['Stock'] ?></td>
                 <td>
                     <a href="index.php?accion=editar&id=<?= $p['Id'] ?>" class="btn btn-warning btn-sm">Editar</a>
+                    
+                    <form method="post" action="index.php?accion=eliminar" style="display:inline"
+                        onsubmit="return confirm('¿Eliminar este producto?')">
+                        <input type="hidden" name="id" value="<?= $p['Id'] ?>">
+                        <button class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
                 </td>
-                
+
             </tr>
         <?php endforeach; ?>
     </table>

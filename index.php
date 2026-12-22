@@ -17,6 +17,9 @@ switch ($accion) {
     case 'editar':
         $controller->editar();
         break;
+    case 'eliminar':
+    $controller->eliminar();
+    break;
     default:
         $controller->index();
 }

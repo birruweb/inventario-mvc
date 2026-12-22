@@ -59,4 +59,11 @@ public function editar()
     }
     require 'views/productos/form.php';
 }
+
+public function eliminar()
+{
+    $this->modelo->eliminar($_POST['id']);
+    header('Location: index.php');
+    exit;
+}
 }
