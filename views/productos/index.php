@@ -1,22 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+<body class="container py-4">
 
-<body>
-    <?php foreach ($productos as $producto):  ?>
-        <div>
-            <p><?= $producto['Id'] ?></p>
-            <p><?= $producto['Nombre'] ?></p>
-            <p><?= $producto['Descripcion'] ?? '' ?></p>
-            <p><?= $producto['Precio'] ?? '' ?></p>
-            <p><?= $producto['Stock'] ?? '' ?></p>
-        </div>
-    <?php endforeach ?>
+    <h1>Productos</h1>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+        </tr>
+        <?php foreach ($productos as $p): ?>
+        <tr>
+            <td><?= $p['Id'] ?></td>
+            <td><?= htmlspecialchars($p['Nombre']) ?></td>
+            <td><?= htmlspecialchars($p['Descripcion'] ?? '') ?></td>
+            <td>$<?= number_format($p['Precio'], 2) ?></td>
+            <td><?= $p['Stock'] ?></td>
+        </tr>
+        <?php endforeach; ?>
+    </table>
+
 </body>
-
 </html>
