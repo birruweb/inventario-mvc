@@ -17,4 +17,18 @@ class Producto{
      $stmt = $this->db->prepare($sql);
      return $stmt->execute([$nombre, $descripcion, $precio, $stock]);
     }
+
+    public function buscar($id){
+        $sql = 'SELECT * FROM Productos WHERE Id=?';
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$id]);
+        return $stmt->fetch();
+    }
+
+    public function actualizar($id, $nombre, $descripcion, $precio, $stock)
+{
+    $sql = 'UPDATE Productos SET Nombre = ?, Descripcion = ?, Precio = ?, Stock = ? WHERE Id = ?';
+    $stmt = $this->db->prepare($sql);
+    return $stmt->execute([$nombre, $descripcion, $precio, $stock, $id]);
+}
 }

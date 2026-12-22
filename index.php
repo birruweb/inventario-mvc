@@ -10,8 +10,12 @@ $controller = new ProductoController($modelo);
 $accion = $_GET['accion'] ?? 'index';
 
 switch ($accion) {
+
     case 'crear':
         $controller->crear();
+        break;
+    case 'editar':
+        $controller->editar();
         break;
     default:
         $controller->index();

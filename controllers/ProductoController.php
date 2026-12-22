@@ -42,4 +42,21 @@ class ProductoController{
     }
     return '';
 }
+
+public function editar()
+{
+    $id = $_GET['id'];
+    $producto = $this->modelo->buscar($id);
+    $error = '';
+
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $error = $this->validar();
+        if ($error == '') {
+            $this->modelo->actualizar($id, $_POST['nombre'], $_POST['descripcion'], $_POST['precio'], $_POST['stock']);
+            header('Location: index.php');
+            exit;
+        }
+    }
+    require 'views/productos/form.php';
+}
 }
