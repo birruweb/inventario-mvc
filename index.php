@@ -9,7 +9,10 @@ $controller = new ProductoController($modelo);
 
 $accion = $_GET['accion'] ?? 'index';
 
-switch($accion){
+switch ($accion) {
+    case 'crear':
+        $controller->crear();
+        break;
     default:
-    $controller->index();
+        $controller->index();
 }

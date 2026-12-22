@@ -9,6 +9,8 @@
 
     <h1>Productos</h1>
 
+    <a href="index.php?accion=crear" class="btn btn-primary mb-3">Nuevo producto</a>
+
     <table class="table table-bordered">
         <tr>
             <th>Id</th>
