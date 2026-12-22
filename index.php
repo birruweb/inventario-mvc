@@ -1,5 +1,9 @@
 <?php
+require 'models/Producto.php';
 require 'config/Database.php';
 $db = new Database();
-$db->conectar();
-echo 'conectado';
+$modelo = new Producto($db->conectar());
+
+echo '<pre>';
+print_r($modelo->listar());
+
